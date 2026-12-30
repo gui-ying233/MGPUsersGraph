@@ -46,7 +46,7 @@ jobs:
                   persist-credentials: false
 
             - name: "Run analysis"
-              uses: ossf/scorecard-action@e8e61e86ea0a152be84d03729c02a7300065c17d # main
+              uses: ossf/scorecard-action@df56f2da613afd0cc697279be0dc6885df9bce34 # main
               with:
                   results_file: results.sarif
                   results_format: sarif
