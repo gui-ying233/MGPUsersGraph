@@ -14,11 +14,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Harden the runner (Audit all outbound calls)
-              uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # main
+              uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # main
               with:
                   egress-policy: audit
             - name: 准备 Socket Firewall
-              uses: socketdev/action@ba6de6cc0565af1f42295590380973573297e31f # main
+              uses: socketdev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # main
               with:
                   mode: firewall
             - name: 签出
@@ -27,12 +27,12 @@ jobs:
                   ref: ${{ github.head_ref }}
                   token: ${{ secrets.GITHUB_TOKEN }}
             - name: 准备 node.js
-              uses: actions/setup-node@ae0d4ed08881f17d1511386f5be3e62356acd4a6 # main
+              uses: actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1 # main
               with:
                   node-version: lts/*
                   check-latest: true
             - name: 准备 pnpm
-              uses: step-security/action-setup@7734f5522f614a4cf2820ad19aa26717c7abfd96 # main
+              uses: step-security/action-setup@63a18b8579c91d195ffdbd11e1fdf0c2b9700865 # main
               with:
                   version: latest
                   cache: true
