@@ -4,30 +4,23 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"upgrade": "pnpm upgrade && pnpm dedupe && pnpm run generate && pnpm run build && git add . && git commit -m 'pnpm'",
-		"generate": "node scripts/generateGraphData.js",
+		"upgrade": "pnpm upgrade && pnpm run generate && pnpm run build && git add . && git commit -m 'pnpm'",
+		"generate": "node scripts/generateGraphData.ts",
 		"dev": "vite",
-		"build": "tsc && vite build",
-		"lint": "eslint .",
+		"build": "tsc --noEmit && vite build",
+		"lint": "oxlint --deny typescript/no-explicit-any src scripts vite.config.ts",
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"react": "latest",
-		"react-dom": "latest",
-		"react-force-graph-2d": "latest"
+		"d3-force": "latest",
+		"d3-quadtree": "latest"
 	},
 	"devDependencies": {
-		"@eslint/js": "latest",
+		"@types/d3-force": "latest",
+		"@types/d3-quadtree": "latest",
 		"@types/node": "latest",
-		"@types/react": "latest",
-		"@types/react-dom": "latest",
-		"@vitejs/plugin-react": "latest",
-		"eslint": "latest",
-		"eslint-plugin-react-hooks": "latest",
-		"eslint-plugin-react-refresh": "latest",
-		"globals": "latest",
+		"oxlint": "latest",
 		"typescript": "latest",
-		"typescript-eslint": "latest",
 		"vite": "latest"
 	}
 }

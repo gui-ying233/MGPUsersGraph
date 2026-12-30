@@ -1,76 +1,350 @@
-#root {
-	width: 100%;
-	height: 100vh;
-}
-
-@keyframes fade-in {
-	to {
-		opacity: 1;
-	}
-}
-body > * {
-	opacity: 0;
-	animation: fade-in 0.125s ease-out forwards;
-}
-body > * * {
-	opacity: 0;
-	animation: fade-in 0.25s ease-out forwards;
-}
-body * {
-	font-size-adjust: from-font;
-	text-wrap: pretty;
-	overflow-wrap: anywhere;
-}
-
-html {
-	font-family: ui-sans-serif, sans-serif;
-	font-palette: dark;
-	background: #2e3440;
+:root {
+	color-scheme: dark;
+	font: 14px ui-sans-serif, system-ui, sans-serif;
 	color: #eceff4;
+	background: #2e3440;
+	--panel: #3b4252;
+	--border: #434c5e;
+	--muted: #d8dee9;
+	--focus: #81a1c1;
+	--inset: clamp(10px, 2.2vw, 20px);
+}
+
+body {
+	margin: 0;
 	overflow: hidden;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-family: ui-serif, serif;
+[hidden] {
+	display: none !important;
 }
 
-:root {
-	font-size: 18px;
-	color-scheme: dark;
+button, input {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+#app-container, #graph-canvas, .graph-labels {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#graph-canvas {
+	touch-action: none;
+	cursor: grab;
+}
+
+.graph-labels {
+	pointer-events: none;
+}
+
+#search-panel, #node-detail-panel {
+	position: absolute;
+	z-index: 2;
+	box-sizing: border-box;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+}
+
+#search-panel {
+	inset: var(--inset) auto auto var(--inset);
+	width: max-content;
+	min-width: min(250px, calc(100vw - 2 * var(--inset)));
+	max-width: min(1100px, calc(100vw - 2 * var(--inset)));
+	max-height: 40dvh;
+	overflow: auto;
+	padding: 15px;
+}
+
+.search-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: #2e3440;
+	color: inherit;
+}
+
+.search-input::placeholder {
+	color: #a3be8c;
+}
+
+.tag-filters, #tags, .user-groups {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.tag-filter, .tag {
+	padding: 6px 10px;
+	border: 1px solid #4c566a;
+	border-radius: 4px;
+	background: #2e3440;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.tag-filter:hover, .tag:hover {
+	border-color: #81a1c1;
+	color: #eceff4;
+}
+
+.tag-filter[aria-pressed="true"], .tag {
+	background: var(--tag-color, #4a5568);
+	color: #fff;
+	text-shadow: 0 1px 2px rgb(0 0 0 / 85%);
+}
+
+.tag[aria-pressed="true"] {
+	outline: 1px solid #eceff4;
+}
+
+.clear-filters-btn {
+	display: block;
+	width: 100%;
+	margin-top: 10px;
+	padding: 6px 10px;
+	border: 0;
+	border-radius: 4px;
+	background: #bf616a;
+	color: #fff;
+	font-size: 12px;
+}
+
+.clear-filters-btn:hover {
+	background: #d08770;
+	color: #2e3440;
+}
+
+.graph-notice {
+	position: absolute;
+	inset: 48% var(--inset) auto;
+	z-index: 1;
+	text-align: center;
+	pointer-events: none;
+}
+
+#graph-status {
+	display: table;
+	margin: 0 auto 10px;
+	padding: 8px 14px;
+	border-radius: 4px;
+	background: #2e3440;
+	color: var(--muted);
+}
+
+#retry-graph {
+	pointer-events: auto;
+}
+
+#center-graph, #retry-graph {
+	padding: 10px 16px;
+	border: 1px solid #4a5568;
+	border-radius: 4px;
+	background: #2d3748;
+	color: inherit;
+}
+
+#center-graph {
+	position: absolute;
+	inset: auto auto var(--inset) var(--inset);
+	z-index: 1;
+	min-height: 44px;
+	min-width: 44px;
+}
+
+#center-graph:hover:not(:disabled), #retry-graph:hover {
+	background: #4a5568;
+}
+
+#center-graph:disabled {
+	opacity: 0.5;
+}
+
+#node-detail-panel {
+	inset: auto var(--inset) var(--inset) auto;
+	width: min(320px, calc(100vw - 2 * var(--inset) - 64px));
+	max-height: 68dvh;
+	overflow: auto;
+	padding: 16px 20px;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+
+.detail-heading {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.detail-heading h3 {
+	margin: 0;
+	font: 600 1.2rem ui-serif, serif;
+}
+
+#close-detail {
+	flex: none;
+	min-width: 28px;
+	min-height: 28px;
+	margin: -4px -8px 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 22px;
+	line-height: 1;
+}
+
+#close-detail:hover {
+	color: #fff;
+}
+
+.node-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 0 0 12px;
+	font-size: 13px;
+}
+
+.node-counts div {
+	display: flex;
+	gap: 6px;
+}
+
+.node-counts dt {
+	font-weight: 600;
+}
+
+.node-counts dd {
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.node-tags, #user-info {
+	font-size: 13px;
+}
+
+.tag, .user-group {
+	padding: 4px 8px;
+	border-radius: 4px;
+}
+
+#user-info {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+}
+
+.info-item + .info-item {
+	margin-top: 6px;
+}
+
+.user-groups {
+	margin-top: 6px;
+}
+
+.user-group, .block-info {
+	background: var(--border);
+}
+
+.blocked, #user-info-status {
+	color: #e5aeb4;
+}
+
+.block-info {
+	margin-top: 6px;
+	padding: 6px;
+	border-radius: 3px;
+	color: var(--muted);
+}
+
+#load-user-info-btn, #user-page-link {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 10px;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 4px;
+	color: #eceff4;
+	text-align: center;
+	text-decoration: none;
+}
+
+#load-user-info-btn {
+	background: #5e81ac;
+}
+
+#load-user-info-btn:hover:not(:disabled) {
+	background: #81a1c1;
+	color: #2e3440;
+}
+
+#load-user-info-btn:disabled {
+	opacity: 0.65;
+}
+
+#user-page-link {
+	background: #4a5568;
+}
+
+#user-page-link:hover {
+	background: #5a6578;
+}
+
+@media (max-width: 560px) {
+	#search-panel {
+		padding: 10px;
+	}
+
+	#node-detail-panel {
+		max-height: 55dvh;
+		padding: 12px;
+	}
 }
 
 @media not (prefers-reduced-motion: reduce) {
 	@view-transition {
 		navigation: auto;
 	}
+
 	@keyframes page-out {
-		from {
-			clip-path: circle(100%);
-		}
-		to {
-			clip-path: circle(0);
-		}
+		from { clip-path: circle(100%); }
+		to { clip-path: circle(0); }
 	}
+
 	@keyframes page-in {
-		from {
-			clip-path: circle(0);
-		}
-		to {
-			clip-path: circle(100%);
-		}
+		from { clip-path: circle(0); }
+		to { clip-path: circle(100%); }
 	}
+
 	::view-transition-old(root) {
 		animation: 0.25s ease-in both page-out;
 	}
+
 	::view-transition-new(root) {
 		animation: 0.25s ease-in both page-in 0.25s;
-	}
-	html {
-		scroll-behavior: smooth;
 	}
 }

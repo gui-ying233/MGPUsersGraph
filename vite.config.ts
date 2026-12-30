@@ -1,17 +1,14 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { graphSnapshot } from "./scripts/graphSnapshot.ts";
 
 export default defineConfig({
 	base: "/MGPUsersGraph/",
-	plugins: [react()],
+	plugins: [graphSnapshot()],
+	worker: { format: "es" },
 	build: {
 		outDir: "docs",
+		target: "esnext",
 		sourcemap: true,
-		rollupOptions: {
-			output: {
-				sourcemapPathTransform: relativeSourcePath =>
-					relativeSourcePath,
-			},
-		},
+		modulePreload: { polyfill: false },
 	},
 });
